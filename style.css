@@ -431,3 +431,9 @@ main>.track{border:0;background:#101014}
   footer{text-align:center;padding:.6rem .5rem max(.6rem,env(safe-area-inset-bottom))}
   #top{bottom:calc(3rem + env(safe-area-inset-bottom))}
 }
+
+@media (min-width:64em){
+  html{font-size:clamp(11px,.79vw,24px)}
+  main>.win:not(.poster)>.body{padding-inline:max(2rem,(100% - 80rem)/2)}
+  .console input{font-size:1rem}
+}
