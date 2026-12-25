@@ -458,3 +458,19 @@ nav a.active{color:var(--lime)}
   main>.win.poster{overflow:visible}
   .poster .cut{bottom:calc(-1 * max(5.05vw,46px));height:calc(92% + max(5.05vw,46px))}
 }
+
+nav{transition:background-color .25s,border-color .25s}
+nav.atop{background-color:#1b12d6;background-image:linear-gradient(#ffffff0c 1px,transparent 1px),linear-gradient(90deg,#ffffff0c 1px,transparent 1px);background-size:2.5rem 2.5rem;background-position:0 100%;border-bottom-color:transparent}
+@media (max-width:47.99em){
+  main>.win:not(.poster)>.body{padding-block:3.5rem}
+}
+
+/* menu mobile: kartu dropdown kecil, halaman tetap keliatan */
+@media (max-width:47.99em){
+  #burger[aria-expanded=true]{border-color:var(--lime)}
+  #menu{left:auto;right:1rem;top:calc(100% - .25rem);width:min(13rem,calc(100% - 2rem));padding:.35rem;background:var(--lime);border:0;border-radius:.6rem;box-shadow:.35rem .35rem 0 #000}
+  #menu.open{animation:menu-in .18s ease-out}
+  #menu a{padding:.55rem .8rem;border:0;border-radius:.35rem;color:#1b12d6;font-weight:700}
+  #menu a:hover,#menu a:focus-visible,#menu a.active{background:#1b12d6;color:var(--lime)}
+}
+@keyframes menu-in{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 -1rem -1rem 0)}}

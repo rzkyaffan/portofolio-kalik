@@ -256,3 +256,8 @@ function markActive() {
 addEventListener("scroll", markActive, { passive: true });
 addEventListener("resize", markActive);
 markActive();
+
+const topNav = document.querySelector("nav");
+const mergeNav = () => topNav.classList.toggle("atop", scrollY < 10);
+addEventListener("scroll", mergeNav, { passive: true });
+mergeNav();
