@@ -471,6 +471,25 @@ nav.atop{background-color:#1b12d6;background-image:linear-gradient(#ffffff0c 1px
   #menu{left:auto;right:1rem;top:calc(100% - .25rem);width:min(13rem,calc(100% - 2rem));padding:.35rem;background:var(--lime);border:0;border-radius:.6rem;box-shadow:.35rem .35rem 0 #000}
   #menu.open{animation:menu-in .18s ease-out}
   #menu a{padding:.55rem .8rem;border:0;border-radius:.35rem;color:#1b12d6;font-weight:700}
-  #menu a:hover,#menu a:focus-visible,#menu a.active{background:#1b12d6;color:var(--lime)}
+  #menu a.active{background:#1b12d6;color:var(--lime)}
+  #menu a:not(.active):focus-visible{outline:.125rem solid #1b12d6;outline-offset:-.125rem}
+  #menu a:not(.active):hover{color:#1b12d6}
+  @media (hover:hover){#menu a:not(.active):hover{background:#1b12d626}}
 }
 @keyframes menu-in{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 -1rem -1rem 0)}}
+
+/* kartu projek: judul kiri, ikon besar di kanan */
+#repos .card.pc{--bgc:#f1f1ec;--fg:#1c1c1e;--a:#1b12d6;--b:#d7fb2e;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:.6rem;min-height:15rem;padding:1.5rem;background:var(--bgc);color:var(--fg);border:0!important;border-radius:1rem}
+#repos .card.pc:nth-child(4n+2){--bgc:#1b12d6;--fg:#fff;--a:#d7fb2e;--b:#1b12d6}
+#repos .card.pc:nth-child(4n+3){--bgc:#0b0b0d;--fg:#fff;--a:#d7fb2e;--b:#0b0b0d}
+#repos .card.pc:nth-child(4n){--bgc:#d7fb2e;--a:#1b12d6;--b:#fff}
+#repos .pc b,#repos .pc p,#repos .pc span,#repos .pc strong{position:relative;z-index:1;color:inherit;max-width:64%}
+#repos .pc b{font:400 1.7rem/1.1 Anton,Impact,sans-serif;text-transform:uppercase}
+#repos .pc em{display:block;font-style:normal;opacity:.55}
+#repos .pc p{font-size:.78rem;line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#repos .pc span{font-size:.7rem;opacity:.75;margin-top:auto}
+#repos .pc strong{display:flex;align-items:center;gap:.6rem;font-size:.75rem}
+#repos .pc strong::before{content:"↗";display:grid;place-content:center;width:1.8rem;height:1.8rem;border-radius:50%;background:var(--fg);color:var(--bgc)}
+#repos .ico{position:absolute;right:-1.2rem;bottom:-.8rem;width:47%;max-width:11rem;aspect-ratio:1;rotate:-10deg;filter:drop-shadow(-.4rem .5rem 0 #00000040);transition:.25s}
+#repos .ico svg{width:100%;height:100%;display:block}
+#repos .pc:hover .ico{rotate:0deg;scale:1.08}

@@ -66,38 +66,29 @@ function onScroll() {
 addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
 onScroll();
 
-function art(name) {
-
-  let n = [...name].reduce((x, c) => (x * 31 + c.charCodeAt(0)) >>> 0, 7);
-  const rnd = m => (n = (n * 1664525 + 1013904223) >>> 0, (n >>> 8) % m);
-
-  const I = "#1b12d6", L = "#d7fb2e", C = "#f1f1ec", K = "#101014";
-  const [sky, sun, w1, w2, w3] = [
-    [I, L, C, L, K],
-    [K, L, C, I, L],
-    [C, I, L, I, K],
-    [L, K, C, I, K]
-  ][rnd(4)];
-  const sx = 120 + rnd(90), sy = 20 + rnd(16), r = 11 + rnd(7);
-  const wave = (base, fill) => {
-    let y = base + rnd(12) - 6, d = `M0 ${y}`;
-    for (let x = 0; x < 240; x += 80) {
-      const next = base + rnd(20) - 10;
-      d += ` C${x + 27} ${y + rnd(24) - 12} ${x + 53} ${next + rnd(24) - 12} ${x + 80} ${next}`;
-      y = next;
-    }
-    return `<path d="${d} V80 H0Z" fill="${fill}"/>`;
-  };
-  const shapes = `<rect width="240" height="80" fill="${sky}"/><circle cx="${sx}" cy="${sy}" r="${r}" fill="${sun}"/>` +
-    wave(46, w1) + wave(57, w2) + wave(68, w3);
-  const box = el("div", "", "art");
-  box.innerHTML = `<svg viewBox="0 0 240 80" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${shapes}</svg>`;
-  box.append(el("strong", name.split(/[-_]/).slice(0, 2).map(w => w[0] || "").join("").toUpperCase()));
-  return box;
+// ikon kartu projek: dipilih otomatis dari nama repo, lalu bahasanya
+const P = d => `<path fill="var(--a)" d="${d}"/>`, L = d => `<path fill="none" stroke="var(--b)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" d="${d}"/>`;
+const ICONS = {
+  cup: P("M20 46h60v30a20 20 0 0 1-20 20H40a20 20 0 0 1-20-20z") + `<path fill="none" stroke="var(--a)" stroke-width="9" d="M80 54h6a13 13 0 0 1 0 26h-8"/>` + L("M36 34q-9-10 0-20M54 34q-9-10 0-20") + L("M34 62v12"),
+  tree: `<path fill="none" stroke="var(--a)" stroke-width="7" d="M60 34v24M28 84V58h64v26"/>` + P("M40 10h40v30H40zM10 76h36v34H10zM74 76h36v34H74z") + L("M52 25h16M20 93h16M84 93h16"),
+  blocks: P("M14 62h44v44H14zM62 62h44v44H62zM38 14h44v44H38z") + L("M52 36h16M28 84h16M76 84h16"),
+  web: P("M10 22h100a6 6 0 0 1 6 6v70a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6V28a6 6 0 0 1 6-6z") + L("M4 44h112M45 60 30 74l15 14M75 60l15 14-15 14"),
+  layers: P("M60 10 112 36 60 62 8 36z") + P("m22 56 38 19 38-19 14 7-52 26L8 63z") + P("m22 83 38 19 38-19 14 7-52 26L8 90z") + L("M44 36h32"),
+  server: P("M16 16h88v26H16zM16 47h88v26H16zM16 78h88v26H16z") + L("M30 29h2M30 60h2M30 91h2M66 29h24M66 60h24M66 91h24"),
+  folder: P("M10 24h36l12 14h52v66H10z") + L("M45 60 33 71l12 11M75 60l12 11-12 11")
+};
+function icon(name, lang) {
+  const rules = [[/inherit|tree/, "tree"], [/construct|class|oop|object|encap/, "blocks"], [/overrid|overload|super|polymorph/, "layers"], [/porto|portfolio|web|site/, "web"], [/sql|database|api|server/, "server"]];
+  const byLang = { Java: "cup", HTML: "web", CSS: "layers", JavaScript: "web", PHP: "server" };
+  const key = (rules.find(r => r[0].test(name.toLowerCase())) || [])[1] || byLang[lang] || "folder";
+  const box = el("i", "", "ico"); box.setAttribute("aria-hidden", "true");
+  box.innerHTML = `<svg viewBox="0 0 120 120">${ICONS[key]}</svg>`; return box;
 }
 function card(url, title, desc, meta) {
-  const a = el("a", "", "card"); a.href = url; a.target = "_blank"; a.rel = "noopener";
-  a.append(art(title), el("b", title), el("p", desc), el("span", meta)); return a;
+  const a = el("a", "", "card pc"); a.href = url; a.target = "_blank"; a.rel = "noopener";
+  const words = title.split(/[-_ ]+/), cut = Math.ceil(words.length / 2), name = el("b", words.slice(0, cut).join(" "));
+  if (words.length > 1) name.append(el("em", words.slice(cut).join(" ")));
+  a.append(icon(title, meta.split(" · ")[0]), name, el("p", desc), el("span", meta), el("strong", "view repo")); return a;
 }
 fetch(`https://api.github.com/users/${CONFIG.github}/repos?per_page=100&sort=pushed`)
   .then(r => { if (!r.ok) throw 0; return r.json(); })
