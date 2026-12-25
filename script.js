@@ -245,3 +245,14 @@ if (!still) {
     setTimeout(tick, wait);
   })();
 } else $("in").placeholder = "type here: help";
+
+const navLinks = [...document.querySelectorAll('nav a[href^="#"]')].filter(a => a.hash.length > 1 && document.querySelector(a.hash));
+function markActive() {
+  let current = null;
+  navLinks.forEach(a => { if (document.querySelector(a.hash).getBoundingClientRect().top <= innerHeight * .4) current = a; });
+  if (navLinks.length && innerHeight + scrollY >= document.documentElement.scrollHeight - 2) current = navLinks[navLinks.length - 1];
+  navLinks.forEach(a => a.classList.toggle("active", a === current));
+}
+addEventListener("scroll", markActive, { passive: true });
+addEventListener("resize", markActive);
+markActive();

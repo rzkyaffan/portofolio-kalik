@@ -93,7 +93,7 @@ nav{align-items:center;flex-wrap:nowrap}
   .stack{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 
-@media (max-width:47.9375em){
+@media (max-width:47.4375em){
   #burger{display:grid}
   #menu{position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:#000;border-bottom:.125rem solid var(--indigo);display:none}
   #menu.open{display:flex}
@@ -259,7 +259,7 @@ footer{background:#000;border-top:.5rem solid var(--lime);color:#fff}
 #board{display:grid;grid-template-columns:repeat(6,1fr);gap:.5rem;padding:.75rem}
 #board button{font:inherit;font-size:.85rem;min-height:4rem;cursor:pointer;color:var(--lime);background:#000;border:.125rem solid var(--indigo);border-radius:.4rem;touch-action:manipulation}
 #board button.up{background:var(--lime);color:#000;border-color:var(--lime);font-weight:700}
-@media (max-width:47.9375em){#board{grid-template-columns:repeat(4,1fr)}#stack>.body::after{width:12rem;height:12rem;border-width:1.5rem;right:-6rem;top:-6rem}}
+@media (max-width:47.4375em){#board{grid-template-columns:repeat(4,1fr)}#stack>.body::after{width:12rem;height:12rem;border-width:1.5rem;right:-6rem;top:-6rem}}
 
 main{padding-bottom:0}
 main>.win:last-child{border-width:0;border-radius:0}
@@ -269,7 +269,7 @@ main>.win:last-child{border-width:0;border-radius:0}
 
 footer{padding:1rem var(--gap)}
 #contact{min-height:0}
-@media (max-width:47.9375em){footer{padding-bottom:4.5rem}}
+@media (max-width:47.4375em){footer{padding-bottom:4.5rem}}
 nav{padding:1.15rem calc(var(--gap) + .5rem)}
 html{scroll-padding-top:5.5rem}
 #board button:empty::after{content:"·";color:#555}
@@ -289,7 +289,7 @@ main>.tape{rotate:none;width:100%;margin:0}
 .logo{width:2rem;height:2rem;vertical-align:middle;pointer-events:none}
 #score .logo{width:1.2rem;height:1.2rem}
 
-@media (max-width:47.9375em){
+@media (max-width:47.4375em){
   html{font-size:.875rem;scroll-padding-top:3.75rem}
   nav{padding:.6rem 1rem}
   #burger{width:2.5rem;height:2.5rem}
@@ -309,12 +309,12 @@ main>.tape{rotate:none;width:100%;margin:0}
   .win.hero .photo{height:42vh}
   .intro h1{font-size:2.2rem}
 }
-@media (max-width:47.9375em){#result{min-height:0}}
+@media (max-width:47.4375em){#result{min-height:0}}
 
 html{font-size:clamp(81.25%,62.5% + .75vw,150%)}
 
 footer{font-size:.8rem;text-align:center;padding:1rem 4.5rem}
-@media (max-width:47.9375em){
+@media (max-width:47.4375em){
   html{scroll-padding-top:4rem}
   .code{font-size:.75rem}
   footer{padding:.9rem 4.25rem}
@@ -330,7 +330,7 @@ footer{font-size:.8rem;text-align:center;padding:1rem 4.5rem}
 
 #repos .card{background-image:none}
 
-@media (max-width:47.9375em){
+@media (max-width:47.4375em){
 
   .win.hero>.body{gap:1.25rem;padding-block:1.5rem}
   .win.hero .giant{position:static;order:-2;font-size:19vw}
@@ -371,7 +371,7 @@ main>.win.poster{min-height:0;overflow:hidden;background-color:#1b12d6}
 main>.tape{position:relative;z-index:4;rotate:-2deg;width:108%;margin:-2.5rem 0 -2.5rem -4%}
 #about .console{margin:2rem auto 0}
 main>.track{border:0;background:#101014}
-@media (max-width:47.9375em){
+@media (max-width:47.4375em){
   .poster .stage{height:auto;min-height:0;display:flex;flex-direction:column;align-items:center;padding-bottom:3rem}
   .poster .scene{position:relative;inset:auto;width:100%;height:max(24rem,70svh)}
   .poster .giant{font-size:23vw;top:1rem}
@@ -383,14 +383,14 @@ main>.track{border:0;background:#101014}
   main>.tape{margin-block:-1.25rem}
 }
 
-@media (min-width:48em){
+@media (min-width:47.5em){
   .poster .giant{font-size:min(15vw,37svh)}
   .poster .who,.poster .pitch{width:19vw}
   .poster h1{font-size:min(3.8vw,3.5rem)}
   .poster #intro{font-size:.75rem}
   .poster .cut{height:92%}
 }
-@media (min-width:48em){.poster .giant{font-size:min(14vw,36svh)}}
+@media (min-width:47.5em){.poster .giant{font-size:min(14vw,36svh)}}
 #about .console p{color:#fff;margin:0}#about .console #out .me{color:var(--lime)}#about .console label{color:var(--lime)}
 
 .poster .giant.line{clip-path:inset(52% 0 0 0);-webkit-text-stroke:.004em var(--lime);opacity:.45}
@@ -400,19 +400,19 @@ main>.track{border:0;background:#101014}
 .poster .quick{display:flex;flex-wrap:wrap;gap:.35rem}
 .poster .quick button{padding:.2rem .55rem}
 .poster .type{font-size:1rem}
-@media (min-width:48em){
+@media (min-width:47.5em){
   .poster .pitch{width:20.5vw;right:1.5vw}
   .poster #intro{font-size:.72rem}
 }
-@media (max-width:47.9375em){
+@media (max-width:47.4375em){
   .poster .pitch{width:100%;max-width:26rem}
   .poster .console{font-size:.85rem}
 }
 .poster #intro{display:none}.poster .console{margin-top:0}
 
-@media (min-width:48em){.poster .pitch{bottom:calc(3.5rem + 4vw)}}
+@media (min-width:47.5em){.poster .pitch{bottom:calc(3.5rem + 4vw)}}
 
-@media (max-width:47.9375em){
+@media (max-width:47.4375em){
   footer{white-space:nowrap;font-size:min(.8rem,3.1vw);text-align:left;padding:.6rem 5.25rem max(.6rem,env(safe-area-inset-bottom)) .6rem}
   footer .path{display:none}
 }
@@ -427,14 +427,23 @@ main>.track{border:0;background:#101014}
 
 .poster .giant.line{-webkit-text-stroke:.009em var(--lime);opacity:.65}
 
-@media (max-width:47.9375em){
+@media (max-width:47.4375em){
   footer{text-align:center;padding:.6rem .5rem max(.6rem,env(safe-area-inset-bottom))}
   #top{bottom:calc(3rem + env(safe-area-inset-bottom))}
 }
 
-@media (min-width:48em){
+@media (min-width:47.5em){
   html{font-size:clamp(8px,.79vw,24px)}
   main>.win:not(.poster)>.body{padding-inline:max(2rem,(100% - 80rem)/2)}
   .console input{font-size:1rem}
-  .poster .console{font-size:max(.7rem,7px)}
+  .poster .who,.poster .pitch{position:absolute;bottom:calc(3.5rem + 4vw);width:20vw;height:18rem;margin:0;padding:0}
+  .poster .who{left:3vw;text-align:left;display:flex;flex-direction:column;justify-content:space-between}
+  .poster .pitch{right:3vw}
+  .poster .who h1{margin:0;line-height:1;font-size:min(3.8vw,3.5rem)}
+  .poster .who .type{margin:0}
+  .poster .stats{display:block;margin:0}
+  .poster .console{font-size:max(.7rem,7px);height:100%;margin:0;display:flex;flex-direction:column}
+  .poster #out{flex:1;height:auto;min-height:0}
 }
+
+nav a.active{color:var(--lime)}
