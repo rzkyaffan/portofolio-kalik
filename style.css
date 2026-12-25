@@ -448,3 +448,5 @@ main>.track{border:0;background:#101014}
 }
 
 nav a.active{color:var(--lime)}
+
+@media (min-width:47.5em){.poster .giant{font-size:min(12.8vw,34svh)}}
