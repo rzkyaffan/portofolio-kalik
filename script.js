@@ -127,21 +127,6 @@ const pixels = (rows, top) => rows.flatMap((row, y) => [...row].map((c, x) => c 
   `<rect x="${x * 4}" y="${(y + top) * 4}" width="4" height="4" fill="${c === "E" ? "#7d39eb" : "#c6ff33"}"/>`)).join("");
 $("cat").innerHTML = pixels(catBody, 0) + catLegs.map((legs, i) => `<g class="f${i}">${pixels(legs, 7)}</g>`).join("");
 
-function typeLoop(p, lines) {
-  if (still) return;
-  delete p.dataset.cmd;
-  let w = 0, i = 0, del = false;
-  (function tick() {
-    i += del ? -1 : 1;
-    p.textContent = lines[w].slice(0, i);
-    let wait = del ? 40 : 90;
-    if (!del && i === lines[w].length) { del = true; wait = 1800; }
-    else if (del && i === 0) { del = false; w = (w + 1) % lines.length; wait = 400; }
-    setTimeout(tick, wait);
-  })();
-}
-typeLoop(document.querySelector("#about .cmd"), ["cat about.md"]);
-typeLoop(document.querySelector("#contact .cmd"), ["Let's talk before I find another bug", "My inbox is open, my terminal too", "Got an idea? Let's build it", "Say hi, I reply faster than Maven builds"].map(t => `echo "${t}"`));
 
 if (!still && matchMedia("(hover: hover)").matches) {
   document.addEventListener("pointermove", e => {
