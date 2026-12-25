@@ -450,3 +450,6 @@ main>.track{border:0;background:#101014}
 nav a.active{color:var(--lime)}
 
 @media (min-width:47.5em){.poster .giant{font-size:min(12.8vw,34svh)}}
+
+#about>header{padding-top:calc(3rem + 2vw)}
+@media (max-width:47.4375em){#about>header{padding-top:2rem}}
