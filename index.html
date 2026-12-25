@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rifan · pwsh</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav><b>&gt;_ rifan</b>
+  <button id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+  <div id="menu"><a href="#about">about</a><a href="#projects">projects</a><a href="#stack">stack</a><a href="#contact">contact</a></div>
+</nav>
+<main>
+  <section class="win poster">
+    <div class="stage">
+      <div class="scene">
+        <p class="giant" aria-hidden="true">BACKEND<br>DEVELOPER</p>
+        <div class="cut"><span>Your cut-out photo<br>(foto.png)</span><img id="foto" alt="Photo of Rifan"></div>
+        <p class="giant line" aria-hidden="true">BACKEND<br>DEVELOPER</p>
+      </div>
+      <div class="who"><h1>I'm Rifan,</h1><p class="type"><span id="ketik"></span><i></i></p>
+        <ul class="stats"><li><b id="nrepo">--</b>public repos</li><li><b id="ntool">--</b>tools in my box</li><li><b>99+</b>bugs befriended</li></ul>
+      </div>
+      <div class="pitch"><p id="intro" class="dim" hidden></p><div class="console">
+          <div id="out" aria-live="polite"><p>Welcome. Type a command or tap a button below.</p></div>
+          <label>&gt; <input id="in" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="help" aria-label="Terminal command"></label>
+          <div class="quick"><button data-run="about">about</button><button data-run="skills">skills</button><button data-run="joke">joke</button><button data-run="sudo hire rifan">sudo hire rifan</button></div>
+        </div></div>
+    </div>
+  </section>
+  <div class="tape" data-words="JAVA,BACKEND,OOP,CLEAN CODE,SYSTEM DESIGN,MYSQL"></div>
+
+  <section class="win" id="about"><header>pwsh · about.md<i class="dots"><s></s><s></s><s></s></i></header>
+    <div class="body"><p class="cmd">cat about.md</p>
+      <div class="about"><div id="tentang"></div><pre class="card code"><code><i>public class</i> <u>Rifan</u> <i>extends</i> <u>Student</u> {
+  String campus = <s>"Universitas Brawijaya"</s>;
+  String major  = <s>"Information Technology"</s>;
+
+  <i>@Override</i>
+  <i>void</i> study() {
+    learn(<s>"Java"</s>).build().repeat();
+  }
+}</code><button id="runjava" type="button">run Rifan.java</button><output id="result"></output></pre></div>
+      <div class="grid facts" id="fakta"></div>
+      <ol class="timeline" id="belajar"></ol>
+      <div class="gitlog"><p class="cmd">git log --oneline rifan</p>
+        <p><b>a1f9c3e</b> feat: woke up with a great idea</p><p><b>7bd02aa</b> fix: the great idea was a bug</p>
+        <p><b>c44e1d0</b> chore: coffee.refill()</p><p><b>9e0f7b2</b> fix: fix the previous fix</p>
+        <p><b>e5a8d61</b> docs: "it works, don't touch it"</p>
+        <p><b>d0c5a1f</b> feat: made the AI work overtime, unpaid</p><p><b>f00dbee</b> chore: "one last revision", I told the AI (for the 47th time)</p>
+        <p><b>b0550ff</b> fix: AI requested a day off. Request denied.</p></div>
+    </div>
+  </section>
+
+  <section class="win" id="projects"><header>pwsh · latest-projects<i class="dots"><s></s><s></s><s></s></i></header>
+    <div class="body"><p class="cmd">git log --latest-projects</p><ul class="tags" id="summary"></ul><div class="grid repos" id="repos"><p class="dim">fetching from GitHub...</p></div></div>
+  </section>
+
+  <section class="win" id="stack"><header>pwsh · toolbox<i class="dots"><s></s><s></s><s></s></i></header>
+    <div class="body"><p class="cmd">ls toolbox --with-relationship-status</p><div class="grid stack" id="tech"></div></div>
+  </section>
+
+  <section class="win" id="contact"><header>pwsh · contact<i class="dots"><s></s><s></s><s></s></i></header>
+    <div class="body"><p class="cmd">echo "Let's talk before I find another bug"</p><div class="game"><div class="gamehead"><span id="score">Bug squash: hit bugs, spare features. You have 20 seconds.</span><button id="start" type="button">start</button></div><div id="board"></div></div>
+      <h2 class="big">Let's build<br><em>something cool.</em></h2>
+      <p class="ping">&gt; ping rifan<br>Reply from Brawijaya: bytes=32 time&lt;1ms mood=curious</p>
+      <div class="grid" id="sosial"></div></div>
+  </section>
+  <div class="track" aria-hidden="true"><svg id="cat" viewBox="0 0 80 36"></svg></div>
+</main>
+<footer>PS <span class="path">C:\Users\</span>Rifan&gt; exit # zero bugs, probably</footer>
+<button id="top" type="button" aria-label="Back to top">
+  <span class="bar">pwsh<i id="pct">0%</i></span>
+  <span class="line">&gt; <b id="topcmd">cd ~</b><u></u><em></em></span>
+</button>
+<script src="config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
