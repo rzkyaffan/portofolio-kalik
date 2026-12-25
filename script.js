@@ -150,9 +150,7 @@ if (!still && matchMedia("(hover: hover)").matches) {
     const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
     c.style.setProperty("--x", x * 100 + "%"); c.style.setProperty("--y", y * 100 + "%");
     c.style.transitionDelay = "0s";
-    c.style.transform = `perspective(40rem) rotateX(${(.5 - y) * 10}deg) rotateY(${(x - .5) * 10}deg)`;
   });
-  document.addEventListener("pointerout", e => { const c = e.target.closest(".card"); if (c && !c.contains(e.relatedTarget)) c.style.transform = ""; });
 }
 
 const jokes = ["Why do Java developers wear glasses? Because they don't C#.", "There are 10 kinds of people: those who read binary and those who don't.", "I would tell you a UDP joke, but you might not get it.", "My code doesn't have bugs. It has surprise features."];
