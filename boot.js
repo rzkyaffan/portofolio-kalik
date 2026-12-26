@@ -1,9 +1,6 @@
 (() => {
-  // try { if (sessionStorage.getItem("booted")) return; } catch {}
-  // if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-  console.log("boot.js jalan");
-
+  try { if (sessionStorage.getItem("booted")) return; } catch {}
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const box = document.createElement("div");
   box.id = "boot-screen";
   box.setAttribute("aria-hidden", "true");
