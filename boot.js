@@ -1,7 +1,8 @@
-// layar boot ala terminal: sekali per sesi, bisa di-skip, mati kalau reduced motion
 (() => {
-  try { if (sessionStorage.getItem("booted")) return; } catch {}
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  // try { if (sessionStorage.getItem("booted")) return; } catch {}
+  // if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  console.log("boot.js jalan");
 
   const box = document.createElement("div");
   box.id = "boot-screen";
