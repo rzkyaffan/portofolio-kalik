@@ -60,7 +60,8 @@
       ":where(.boot-log){min-height:190px;padding:10px 14px}" +
       ":where(.boot-log p){margin:0}" +
       ":where(.boot-log .ok){color:#4ade80}" +
-      ":where(#boot-screen small){display:block;padding:0 14px 10px;color:#8b95a7}";
+      ":where(#boot-screen small){display:block;padding:0 14px 10px;color:#8b95a7}" +
+      "@media (min-width:900px){#boot-screen .boot-win{width:min(860px,70vw);max-width:none}#boot-screen .boot-log{min-height:300px;padding:18px 24px;font-size:18px}#boot-screen .boot-bar{padding:12px 24px;font-size:16px}#boot-screen small{font-size:15px}#boot-screen .boot-win small{padding:0 24px 16px}}";
     document.head.append(style);
 
     box = document.createElement("div");
