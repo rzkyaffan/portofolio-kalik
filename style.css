@@ -505,3 +505,19 @@ nav.atop{background-color:#1b12d6;background-image:linear-gradient(#ffffff0c 1px
 #stack #tech .card:first-child b,#stack #tech .card:last-child b,#stack #tech .card:first-child span,#stack #tech .card:last-child span{color:#000}
 #stack #tech .card:hover,#stack #tech .card:active,#stack #tech .card.open{box-shadow:.4rem .4rem 0 #000}
 #stack #tech .card{-webkit-tap-highlight-color:transparent}
+
+/* layar boot: palet sama dengan .win di halaman */
+#boot-screen{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:1rem;padding-bottom:max(1rem,env(safe-area-inset-bottom));background:var(--indigo) linear-gradient(#ffffff0c 1px,transparent 1px) 0 0/2.5rem 2.5rem;transition:translate .45s ease-in}
+#boot-screen.out{translate:0 -100%}
+.boot-win{width:min(100%,36rem);background:var(--ink);border-radius:.75rem;overflow:hidden;box-shadow:.6rem .6rem 0 #000}
+.boot-bar{display:flex;justify-content:space-between;background:#000;color:var(--lime);padding:.5rem 1rem;font-weight:700}
+.boot-log{min-height:14rem;padding:1rem;font-size:.9rem;color:var(--cream)}
+.boot-log p:first-child,.boot-log .ok{color:var(--lime);font-weight:700}
+.boot-win small{display:block;padding:.6rem 1rem;border-top:.125rem solid var(--indigo);color:var(--cream);opacity:.7}
+@media (max-width:47.99em){
+  #boot-screen{align-items:end;padding:.75rem .75rem max(1.25rem,env(safe-area-inset-bottom))}
+  #boot-screen::before{content:"RIFAN";align-self:center;font:400 34vw/1 Anton,Impact,sans-serif;color:var(--lime)}
+  #boot-screen{grid-template-rows:1fr auto}
+  .boot-log{min-height:15rem;font-size:clamp(.7rem,3.4vw,.9rem)}
+  .boot-win small{text-align:center}
+}
