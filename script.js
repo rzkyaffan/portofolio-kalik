@@ -57,8 +57,6 @@ document.querySelectorAll(".win").forEach(w => watch(w.querySelectorAll(".cmd, h
 let ticking = false;
 function onScroll() {
   const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
-  if (!still) {
-  }
   $("top").classList.toggle("show", y > innerHeight * .5);
   $("pct").textContent = (max > 0 ? Math.min(100, Math.round(y / max * 100)) : 0) + "%";
   ticking = false;
@@ -66,7 +64,6 @@ function onScroll() {
 addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
 onScroll();
 
-// ikon kartu projek: dipilih otomatis dari nama repo, lalu bahasanya
 const P = d => `<path fill="var(--a)" d="${d}"/>`, L = d => `<path fill="none" stroke="var(--b)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" d="${d}"/>`;
 const ICONS = {
   cup: P("M20 46h60v30a20 20 0 0 1-20 20H40a20 20 0 0 1-20-20z") + `<path fill="none" stroke="var(--a)" stroke-width="9" d="M80 54h6a13 13 0 0 1 0 26h-8"/>` + L("M36 34q-9-10 0-20M54 34q-9-10 0-20") + L("M34 62v12"),
@@ -84,11 +81,18 @@ function icon(name, lang) {
   const box = el("i", "", "ico"); box.setAttribute("aria-hidden", "true");
   box.innerHTML = `<svg viewBox="0 0 120 120">${ICONS[key]}</svg>`; return box;
 }
+function chainLink() {
+  const link = el("strong"), mark = el("i", "", "chain");
+  mark.setAttribute("aria-hidden", "true");
+  mark.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(-40 12 12)"><path d="M9 7.500H6a4.500 4.500 0 0 0 0 9h3M15 7.500h3a4.500 4.500 0 0 1 0 9h-3M8 12h8"/></g></svg>';
+  link.append(mark, "view repo");
+  return link;
+}
 function card(url, title, desc, meta) {
   const a = el("a", "", "card pc"); a.href = url; a.target = "_blank"; a.rel = "noopener";
   const words = title.split(/[-_ ]+/), cut = Math.ceil(words.length / 2), name = el("b", words.slice(0, cut).join(" "));
   if (words.length > 1) name.append(el("em", words.slice(cut).join(" ")));
-  a.append(icon(title, meta.split(" · ")[0]), name, el("p", desc), el("span", meta), el("strong", "view repo")); return a;
+  a.append(icon(title, meta.split(" · ")[0]), name, el("p", desc), el("span", meta), chainLink()); return a;
 }
 fetch(`https://api.github.com/users/${CONFIG.github}/repos?per_page=100&sort=pushed`)
   .then(r => { if (!r.ok) throw 0; return r.json(); })
@@ -102,7 +106,7 @@ fetch(`https://api.github.com/users/${CONFIG.github}/repos?per_page=100&sort=pus
     card(r.html_url, r.name, r.description || "No description yet. The code speaks for itself (hopefully).",
       `${r.language || "misc"} · updated ${r.pushed_at.slice(0, 10)}`)); })
   .catch(() => [card(`https://github.com/${CONFIG.github}`, "See my projects", "GitHub is taking a nap. Open my profile instead.", "github.com")])
-  .then(cards => { $("repos").replaceChildren(...cards); watch(cards); });
+  .then(cards => { $("repos").replaceChildren(...cards); watch(cards); dispatchEvent(new Event("repos-ready")); });
 
 const burger = $("burger"), menu = $("menu");
 function setMenu(open) { menu.classList.toggle("open", open); burger.setAttribute("aria-expanded", open); }
