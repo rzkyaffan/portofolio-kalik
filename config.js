@@ -21,7 +21,7 @@ const CONFIG = {
 
       Built with Next.js, React, Tailwind CSS, Supabase, react-globe.gl, and Framer Motion, with city data from Open-Meteo and Wikidata.`,
       link: "https://unsent-letters-three.vercel.app/",
-      foto: "unsentLetters.png",
+      foto: "img/pamer/unsentLetters.png",
     },
     { nama: "", desc: "", link: "", foto: "" },
     { nama: "", desc: "", link: "", foto: "" },
