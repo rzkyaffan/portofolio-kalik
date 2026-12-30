@@ -6,14 +6,11 @@
   const hint = document.getElementById("boot-hint");
   const mobile = matchMedia("(max-width: 700px)").matches;
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let seen = false;
-  try { seen = !!sessionStorage.getItem("booted"); } catch {}
-  const short = seen || calm;
   const began = Date.now();
   const timers = [];
   let pageReady = false;
   let dataReady = false;
-  let animated = short;
+  let animated = calm;
   let done = false;
   let ending = false;
   let failed = 0;
@@ -51,7 +48,6 @@
     timers.forEach(clearTimeout);
     clearInterval(tick);
     removeEventListener("keydown", skip);
-    try { sessionStorage.setItem("booted", "1"); } catch {}
     root.classList.remove("booting");
     box.classList.add("out");
     setTimeout(() => box.remove(), 450);
@@ -65,7 +61,7 @@
   addEventListener("keydown", skip);
   const tick = setInterval(update, 500);
 
-  if (!short) {
+  if (!calm) {
     let start = 100;
     if (!mobile) {
       const cmd = line("> ");
