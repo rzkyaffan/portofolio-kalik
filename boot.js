@@ -89,7 +89,7 @@
       dataReady = true;
       update();
     }, 6000);
-    Promise.resolve(document.fonts && document.fonts.load("1em Anton"))
+    Promise.resolve(document.fonts && document.fonts.load("900 1em Poppins"))
       .catch(() => {})
       .then(() => {
         pageReady = true;

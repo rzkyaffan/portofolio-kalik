@@ -4,8 +4,8 @@ function el(tag, text, cls) { const e = document.createElement(tag); if (text) e
 $("intro").textContent = CONFIG.intro;
 
 $("foto").onload = e => e.target.parentElement.classList.add("has");
-$("foto").onerror = e => { if (e.target.src.endsWith(".png")) e.target.src = CONFIG.foto; else e.target.remove(); };
-$("foto").src = "foto.png";
+$("foto").onerror = e => { if (e.target.src.endsWith(".webp")) e.target.src = CONFIG.foto; else e.target.remove(); };
+$("foto").src = "foto.webp";
 $("ntool").textContent = CONFIG.stack.length;
 CONFIG.tentang.forEach(t => $("tentang").append(el("p", t)));
 CONFIG.fakta.forEach(([title, text]) => { const c = el("div", "", "card"); c.append(el("b", title), el("span", text)); $("fakta").append(c); });
@@ -58,6 +58,10 @@ let ticking = false;
 function onScroll() {
   const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
   $("top").classList.toggle("show", y > innerHeight * .5);
+  // tombol jadi putih di atas latar hijau, hijau di atas latar putih
+  const mid = $("top").offsetTop + $("top").offsetHeight / 2;
+  const onWhite = ["#about > header, #about > .body", "#stack", "#contact"].some(q => [...document.querySelectorAll(q)].some(s => { const r = s.getBoundingClientRect(); return r.top <= mid && r.bottom > mid; }));
+  $("top").classList.toggle("on-green", !onWhite);
   $("pct").textContent = (max > 0 ? Math.min(100, Math.round(y / max * 100)) : 0) + "%";
   ticking = false;
 }
@@ -125,11 +129,11 @@ $("top").addEventListener("click", () => {
   })();
 });
 
-const catBody = ["..............X...X.", "..............XX.XX.", "X.............XXXXX.", "XX............XEXEX.", ".X...XXXXXXXXXXXXXX.", ".XXXXXXXXXXXXXXXXX..", "....XXXXXXXXXXXX...."];
-const catLegs = [["...XX.XX....XX.XX...", "..XX...XX..XX...XX.."], ["....XXX......XXX....", "....XX.......XX....."]];
+const catBody = ["..............X...X.", "..XX..........XX.XX.", ".X............XXXXX.", ".X............XEXEX.", ".X............XXXXX.", "..X..XXXXXXXXXXXXX..", "...XXXXXXXXXXXXXX...", "....XXXXXXXXXXXX...."];
+const catLegs = [["....XX.X....XX.X....", "...XX...X..XX...X..."], [".....XX......XX.....", ".....XX......XX....."]];
 const pixels = (rows, top) => rows.flatMap((row, y) => [...row].map((c, x) => c === "." ? "" :
-  `<rect x="${x * 4}" y="${(y + top) * 4}" width="4" height="4" fill="${c === "E" ? "#7d39eb" : "#c6ff33"}"/>`)).join("");
-$("cat").innerHTML = pixels(catBody, 0) + catLegs.map((legs, i) => `<g class="f${i}">${pixels(legs, 7)}</g>`).join("");
+  `<rect x="${x * 4}" y="${(y + top) * 4}" width="4" height="4" fill="${c === "E" ? "#F0EDE5" : "#004643"}"/>`)).join("");
+$("cat").innerHTML = pixels(catBody, 0) + catLegs.map((legs, i) => `<g class="f${i}">${pixels(legs, 8)}</g>`).join("");
 
 
 if (!still && matchMedia("(hover: hover)").matches) {

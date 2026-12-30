@@ -1,5 +1,5 @@
 export const config = {
-  matcher: ["/boot.js", "/script.js", "/config.js"]
+  matcher: ["/boot.js", "/script.js", "/config.js", "/pamer.js"]
 };
 
 export default async function middleware(request) {
