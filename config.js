@@ -17,8 +17,6 @@ const CONFIG = {
       nama: "Unsent Letters",
       desc: `Some words never get said: an apology held back, a thank-you that came too late, a feeling you kept to yourself. Unsent Letters gives them a place to land. You write a letter, pick a mood (Love, Memories, Regret, or Gratitude), pin it to the city where the story happened, and it appears on an interactive 3D globe for others to read. You can sign it or stay anonymous, and add a photo.
 
-      Each city gets its own pin, you can search places around the world and filter letters by mood, and every letter is timestamped down to the second. The interface speaks English, Indonesian, Japanese, and Spanish, with drifting clouds and a postal-themed popup to set the mood.
-
       Built with Next.js, React, Tailwind CSS, Supabase, react-globe.gl, and Framer Motion, with city data from Open-Meteo and Wikidata.`,
       link: "https://unsent-letters-three.vercel.app/",
       foto: "img/pamer/unsentLetters.png",
