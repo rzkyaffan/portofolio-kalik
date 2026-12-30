@@ -52,13 +52,12 @@ function watch(items) {
   items.forEach((e, i) => { e.classList.add("rv"); e.style.transitionDelay = (i % 8) * 80 + "ms"; io.observe(e); });
 }
 document.querySelectorAll(".cmd").forEach(p => { if (!still) { p.dataset.cmd = p.textContent; p.textContent = ""; } });
-document.querySelectorAll(".win").forEach(w => watch(w.querySelectorAll(".cmd, h1, .type, .dim, .boot, .actions, .visual, #tentang p, .card, .chips li, .timeline li, .big, .ping, .flow li")));
+document.querySelectorAll(".win").forEach(w => watch(w.querySelectorAll(".cmd, h1, .type, .dim, #tentang p, .card, .timeline li, .big, .ping")));
 
 let ticking = false;
 function onScroll() {
   const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
   $("top").classList.toggle("show", y > innerHeight * .5);
-  // tombol jadi putih di atas latar hijau, hijau di atas latar putih
   const mid = $("top").offsetTop + $("top").offsetHeight / 2;
   const onWhite = ["#about > header, #about > .body", "#stack", "#contact"].some(q => [...document.querySelectorAll(q)].some(s => { const r = s.getBoundingClientRect(); return r.top <= mid && r.bottom > mid; }));
   $("top").classList.toggle("on-green", !onWhite);
@@ -133,7 +132,49 @@ const catBody = ["..............X...X.", "..XX..........XX.XX.", ".X............
 const catLegs = [["....XX.X....XX.X....", "...XX...X..XX...X..."], [".....XX......XX.....", ".....XX......XX....."]];
 const pixels = (rows, top) => rows.flatMap((row, y) => [...row].map((c, x) => c === "." ? "" :
   `<rect x="${x * 4}" y="${(y + top) * 4}" width="4" height="4" fill="${c === "E" ? "#F0EDE5" : "#004643"}"/>`)).join("");
-$("cat").innerHTML = pixels(catBody, 0) + catLegs.map((legs, i) => `<g class="f${i}">${pixels(legs, 8)}</g>`).join("");
+const walkers = [
+  [["............XXXX....", "...........XXXEXX...", "...........XXXXXXXX.", "...........XXXX.....", ".X..........XXX.....", ".XXX...XXXXXXXX.....", ".XXXXXXXXXXXXXX.....", "..XXXXXXXXXXXX......"],
+   [["......X....X........", "......XX...XX......."], [".......X..X.........", ".......XX.XX........"]]],
+  [[".........X..........", ".......XXXXX........", ".......XEXEX........", ".......XXXXX........", "........XXX.........", "......XXXXXXX.......", ".....X.XXEXX.X......", ".......XXXXX........"],
+   [["......XX...XX.......", ".....XX.....XX......"], ["........X.X.........", ".......XX.XX........"]]],
+  [["........XXXX........", "......XXXXXXXX......", ".....XXXXXXXXXX.....", ".....XXEEXXEEXX.....", ".....XXEXXXEXXX.....", ".....XXXXXXXXXX.....", ".....XXXXXXXXXX.....", ".....XXXXXXXXXX....."],
+   [[".....XXXXXXXXXX.....", ".....X..XX..XX......"], [".....XXXXXXXXXX.....", "......XX..XX..X....."]]],
+  [["........X..X........", ".......X..X.........", "....................", "......XXXXXXXX......", "......XXXXXXXXXXX...", "......XXEXXEXX..X...", "......XXXXXXXXXXX...", ".......XXXXXX......."],
+   [["........X..X........", ".......XX..XX......."], [".......X....X.......", "......XX....XX......"]]]
+];
+let walker = Math.floor(Math.random() * walkers.length);
+function drawWalker() {
+  const [body, legs] = walkers[walker];
+  $("cat").innerHTML = pixels(body, 0) + legs.map((l, i) => `<g class="f${i}">${pixels(l, 8)}</g>`).join("");
+}
+drawWalker();
+$("cat").addEventListener("animationiteration", e => {
+  if (e.target !== e.currentTarget || e.animationName !== "run") return;
+  walker = (walker + 1) % walkers.length;
+  drawWalker();
+});
+
+const cast = [[catBody, catLegs], ...walkers];
+const lane = $("cat").parentElement;
+let laneSeen = false;
+new IntersectionObserver(([entry]) => { laneSeen = entry.isIntersecting; }).observe(lane);
+function parade() {
+  if (!laneSeen || document.hidden) return setTimeout(parade, 2000);
+  const group = document.createElement("div");
+  group.className = "parade";
+  group.innerHTML = [...cast].sort(() => Math.random() - .5).map(([body, legs]) =>
+    `<svg viewBox="0 0 80 40">${pixels(body, 0)}${legs.map((l, i) => `<g class="f${i}">${pixels(l, 8)}</g>`).join("")}</svg>`).join("");
+  $("cat").style.display = "none";
+  lane.append(group);
+  group.animate([{ transform: "translateX(-100%)" }, { transform: `translateX(${lane.clientWidth}px)` }],
+    { duration: (lane.clientWidth + group.offsetWidth) * 7, easing: "linear", fill: "both" }).onfinish = () => {
+    group.remove();
+    $("cat").style.display = "";
+    waitParade();
+  };
+}
+function waitParade() { setTimeout(parade, 12000 + Math.random() * 18000); }
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) waitParade();
 
 
 if (!still && matchMedia("(hover: hover)").matches) {
@@ -177,42 +218,118 @@ $("runjava").addEventListener("click", () => {
   })();
 });
 
-const logo = {
-  bug: '<svg class="logo" viewBox="0 0 24 24" role="img" aria-label="bug" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 8V7a3 3 0 0 1 6 0v1M8 3l2 2M16 3l-2 2M7 12H3M21 12h-4M7 9 4 6M17 9l3-3M7 16l-3 3M17 16l3 3"/><rect x="7" y="8" width="10" height="12" rx="5" fill="currentColor"/></svg>',
-  feature: '<svg class="logo" viewBox="0 0 24 24" role="img" aria-label="feature" fill="currentColor"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.800 21.1l1.4-7L2 9.300l7-.8z"/></svg>'
-};
-let score = 0, left = 0, clock = null, mover = null, best = 0;
-const holes = Array.from({ length: 12 }, () => {
-  const h = el("button", ""); h.type = "button";
-  h.addEventListener("click", () => {
-    const kind = h.dataset.kind;
-    if (!left || !kind) return;
-    score = Math.max(0, score + (kind === "bug" ? 1 : -2));
-    h.dataset.kind = ""; h.textContent = kind === "bug" ? "fixed!" : "-2 oops";
-    hud();
+(() => {
+  const cv = $("run"), ctx = cv.getContext("2d"), H = 180, S = 4, ground = H - 18;
+  const bugArt = ["X......X", ".X....X.", "..XXXX..", "XXXXXXXX", "..XXXX..", "XXXXXXXX", ".X....X."];
+  const cupArt = [".X.X....", "........", "XXXXXX..", "XXXXXXXX", "XXXXXX.X", "XXXXXXXX", ".XXXX..."];
+  let W = 0, playing = false, seen = false, last = 0, y = 0, vy = 0, speed = 0, dist = 0, bonus = 0, gap = 0, things = [], best = 0, endedAt = 0;
+  try { best = Number(localStorage.getItem("catrun-best")) || 0; } catch {}
+
+  const sprite = (rows, x, top) => rows.forEach((row, r) => [...row].forEach((c, i) => {
+    if (c === "." ) return;
+    ctx.fillStyle = c === "E" ? "#F0EDE5" : "#004643";
+    ctx.fillRect(Math.round(x + i * S), Math.round(top + r * S), S, S);
+  }));
+  const score = () => Math.floor(dist / 12) + bonus;
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = "#004643";
+    ctx.fillRect(0, ground, W, H - ground);
+    const legs = catLegs[y > 0 ? 1 : Math.floor(dist / 24) % 2];
+    sprite([...catBody, ...legs], 32, ground - 40 - y);
+    things.forEach(t => sprite(t.cup ? cupArt : bugArt, t.x, ground - t.lift - 28));
+    if (!playing && endedAt) gameOver();
+  }
+
+  function gameOver() {
+    const touch = matchMedia("(pointer: coarse)").matches;
+    const font = getComputedStyle(document.body).fontFamily;
+    const width = Math.min(W - 24, 320);
+    ctx.fillStyle = "#004643";
+    ctx.strokeStyle = "#004643";
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    if (ctx.roundRect) ctx.roundRect((W - width) / 2, 28, width, 76, 16);
+    else ctx.rect((W - width) / 2, 28, width, 76);
+    ctx.stroke();
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.font = `700 22px ${font}`;
+    ctx.fillText("Game over", W / 2, 53);
+    ctx.font = `400 14px ${font}`;
+    ctx.fillText(touch ? "Tap to restart" : "Click or press space to restart", W / 2, 82);
+  }
+
+  function finish() {
+    playing = false;
+    endedAt = performance.now();
+    best = Math.max(best, score());
+    try { localStorage.setItem("catrun-best", best); } catch {}
+    $("score").textContent = `Segfault! You scored ${score()} (best: ${best}).`;
+    $("start").textContent = "play again";
+    draw();
+  }
+
+  function step(now) {
+    if (!playing) return;
+    const dt = last ? Math.min(now - last, 40) / 1000 : 0;
+    last = now;
+    if (seen) {
+      speed = Math.min(speed + dt * 7, 560);
+      dist += speed * dt;
+      vy -= 1900 * dt;
+      y = Math.max(0, y + vy * dt);
+      if (!y) vy = 0;
+      gap -= speed * dt;
+      if (gap <= 0) {
+        const cup = Math.random() < .2;
+        things.push({ x: W, cup, lift: cup ? 56 : 0 });
+        gap = 260 + Math.random() * 260;
+      }
+      things.forEach(t => t.x -= speed * dt);
+      things = things.filter(t => {
+        const hit = t.x < 100 && t.x + 32 > 44 && y < t.lift + 24 && y + 36 > t.lift;
+        if (hit && t.cup) { bonus += 25; return false; }
+        if (hit) playing = false;
+        return t.x > -40;
+      });
+      $("score").textContent = `score: ${score()} | best: ${best}`;
+      draw();
+      if (!playing) return finish();
+    }
+    requestAnimationFrame(step);
+  }
+
+  function jump() { if (playing && y === 0) vy = 620; }
+  function size() {
+    W = cv.clientWidth;
+    const d = devicePixelRatio || 1;
+    cv.width = W * d; cv.height = H * d;
+    ctx.setTransform(d, 0, 0, d, 0, 0);
+    draw();
+  }
+
+  function start() {
+    const running = playing;
+    y = vy = dist = bonus = last = 0; speed = 260; gap = 200; things = []; playing = true;
+    $("start").textContent = "restart";
+    cv.focus({ preventScroll: true });
+    if (!running) requestAnimationFrame(step);
+  }
+  $("start").addEventListener("click", start);
+  cv.addEventListener("click", () => { if (!playing && performance.now() - endedAt > 500) start(); });
+  cv.addEventListener("pointerdown", e => { e.preventDefault(); jump(); });
+  addEventListener("keydown", e => {
+    if (!seen || (e.code !== "Space" && e.code !== "ArrowUp") || e.target.closest("input, textarea, button, a")) return;
+    if (!playing && e.code !== "Space") return;
+    e.preventDefault();
+    if (playing) jump();
+    else if (!e.repeat && performance.now() - endedAt > 500) start();
   });
-  return h;
-});
-$("board").replaceChildren(...holes);
-$("score").innerHTML = `Bug squash: hit ${logo.bug} bugs, spare ${logo.feature} features. You have 20 seconds.`;
-function hud() { $("score").textContent = `time: ${left}s | bugs fixed: ${score} | best: ${best}`; }
-function clearHoles() { holes.forEach(h => { h.dataset.kind = ""; h.textContent = ""; }); }
-function spawn() {
-  clearHoles();
-  const h = holes[Math.floor(Math.random() * holes.length)], bug = Math.random() < .75;
-  h.dataset.kind = bug ? "bug" : "feature"; h.innerHTML = logo[h.dataset.kind];
-}
-function endGame() {
-  clearInterval(clock); clearInterval(mover); clearHoles(); left = 0; best = Math.max(best, score);
-  $("score").textContent = `Deploy done. ${score} bugs fixed (best: ${best}). ${score >= 12 ? "Senior energy." : "The bugs are still winning."}`;
-  $("start").textContent = "play again";
-}
-$("start").addEventListener("click", () => {
-  clearInterval(clock); clearInterval(mover);
-  score = 0; left = 20; $("start").textContent = "restart"; hud(); spawn();
-  mover = setInterval(spawn, 850);
-  clock = setInterval(() => { if (--left <= 0) endGame(); else hud(); }, 1000);
-});
+  new IntersectionObserver(([entry]) => { seen = entry.isIntersecting; last = 0; }).observe(cv);
+  new ResizeObserver(size).observe(cv);
+})();
 
 if (!still) {
   const box = $("in"), hints = ["type here...", "help", "about", "joke", "sudo hire rifan"];
@@ -243,3 +360,12 @@ const topNav = document.querySelector("nav");
 const mergeNav = () => topNav.classList.toggle("atop", scrollY < 10);
 addEventListener("scroll", mergeNav, { passive: true });
 mergeNav();
+
+const navBar = document.querySelector("nav");
+new ResizeObserver(() => {
+  document.documentElement.style.scrollPaddingTop = Math.floor(navBar.getBoundingClientRect().height) - 1 + "px";
+}).observe(navBar, { box: "border-box" });
+addEventListener("load", () => {
+  const target = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+  if (target) target.scrollIntoView({ behavior: "instant" });
+});

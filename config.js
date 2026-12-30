@@ -1,11 +1,9 @@
 
 const CONFIG = {
-  belajar: [["NOW", "Java OOP: inheritance and method overriding"], ["NEXT", "Backend development with Java and MySQL"], ["GOAL", "Clean code and solid system design"]],
+  belajar: [["NOW", "Java OOP: inheritance and method overriding"], ["NEXT", "Backend development with Java and MySQL"], ["GOAL", "Clean code and solid system design"], ["ALWAYS", "Building, breaking, fixing, and learning from it"]],
   github: "rzkyaffan",
-  // isi manual. Satu baris = satu kartu.
-  // Contoh: { nama: "Tanivo", desc: "Bantu petani", link: "https://link.vercel.app", foto: "img/pamer/tanivo.jpg" },
   pamer: [
-    { nama: "Tanivo", desc: "A smart farming platform with expert tips, modern tools, and practical insights to help farmers grow better.", link: "https://tanivo-smoky.vercel.app/", foto: "img/pamer/Tanivo.png" },
+    { nama: "", desc: "", link: "", foto: "" },
     { nama: "", desc: "", link: "", foto: "" },
     { nama: "", desc: "", link: "", foto: "" },
     { nama: "", desc: "", link: "", foto: "" },
@@ -21,9 +19,9 @@ const CONFIG = {
   foto: "foto.png",
   julukan: ["a professional bug creator.", "a part-time bug fixer.", "a Java enjoyer (the language, mostly).", "an IT student who says \"it works on my machine\"."],
   intro: "Information Technology student at Universitas Brawijaya. I turn coffee, curiosity, and a suspicious number of error messages into code.",
-  tentang: ["Hey! I'm Affandi Rohman Rizky Hardika, but you can call me Rifan. Shorter name, fewer typos.",
-    "I study Information Technology at Universitas Brawijaya. I'm into object-oriented programming with Java and backend development, the part of an app nobody sees until it breaks.",
-    "I care about clean code and good system design. My goal is to write code that future me can read without crying."],
+  tentang: ["Hey! I'm Affandi Rohman Rizky Hardika, but you can call me Rifan. Shorter name, fewer typos. I'm an Information Technology student at Universitas Brawijaya who got curious about what happens behind the button you just clicked, and never really stopped digging.",
+    "My favorite corner of tech is the backend. I'm learning object-oriented programming with Java, working with MySQL, and trying to design systems that stay calm when real people start using them. I also play around with PHP, HTML, CSS, and JavaScript, so my ideas can actually show up on a screen.",
+    "I learn best by building things, breaking them, and figuring out why. I care about clean code, good system design, and teammates who explain things kindly. If you have an idea, a project, or a bug that refuses to leave, I'm open to collaborate."],
   fakta: [["Superpower", "Reading an error message... eventually."], ["Natural enemy", "A missing semicolon."], ["Love language", "A program that runs on the first try (still waiting)."], ["Current quest", "Mastering inheritance without inheriting more bugs."]],
 
   stack: [["Java", "java", "Write once, debug everywhere."], ["MySQL", "mysql", "I DROP the beat, never the table. Mostly."], ["PHP", "php", "Everyone says it's dead. It keeps replying with 200 OK."], ["HTML", "html5", "Not a programming language. Please don't tell it, it's sensitive."], ["CSS", "css3", "I moved one div. The whole page filed a complaint."], ["JavaScript", "javascript", "Where [] + [] is an empty string and nobody is okay."], ["Git", "git", "git blame: the day I discovered the villain was me."], ["GitHub", "github", "Green squares: the only garden I water."], ["VS Code", "vscode", "47 extensions installed. I use 3."], ["Linux", "linux", "I came for the freedom, stayed because I couldn't exit Vim."]],
