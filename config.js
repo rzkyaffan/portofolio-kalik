@@ -3,7 +3,7 @@ const CONFIG = {
   belajar: [["NOW", "Java OOP: inheritance and method overriding"], ["NEXT", "Backend development with Java and MySQL"], ["GOAL", "Clean code and solid system design"], ["ALWAYS", "Building, breaking, fixing, and learning from it"]],
   github: "rzkyaffan",
   pamer: [
-    { nama: "", desc: "", link: "", foto: "" },
+        { nama: "Tanivo", desc: `Agriculture doesn't have to look rigid or outdated. With Tanivo, I set out to give agritech a fresh, modern face: clean, intuitive, and genuinely welcoming. From its minimalist pill-style navigation to full bilingual support (EN/ID), this project focuses on delivering a smooth visual experience for anyone exploring smarter farming solutions.`, link: "https://tanivo-smoky.vercel.app/", foto: "img/pamer/Tanivo.png" },
     { nama: "", desc: "", link: "", foto: "" },
     { nama: "", desc: "", link: "", foto: "" },
     { nama: "", desc: "", link: "", foto: "" },
